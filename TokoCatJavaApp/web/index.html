@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tokocat — warna asli, kualitas terbaik</title>
+  <link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+
+  <!-- FLOATING PILL HEADER -->
+  <div class="floating-header-wrap">
+    <header class="floating-header">
+      <a href="#koleksi" class="brand-wordmark">
+        <span class="brand-dot" id="brandDot"></span>tokocat
+      </a>
+
+      <nav class="nav-links">
+        <a href="#koleksi" class="nav-link">Koleksi</a>
+        <a href="#scroll-warna" class="nav-link">Pilihan Warna</a>
+        <a href="#keunggulan" class="nav-link">Keunggulan</a>
+        <a href="#katalog" class="nav-link">Katalog</a>
+        <a href="#pesanan" class="nav-link">Pesanan &amp; Retur</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-btn pill-btn-dark" id="openCartBtn">
+          Keranjang <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="pill-btn pill-btn-outline show-mobile-only" id="mobileMenuBtn" aria-label="Menu Navigasi">☰ Menu</button>
+      </div>
+    </header>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <a href="#koleksi" class="mobile-nav-link">Koleksi Warna</a>
+      <a href="#scroll-warna" class="mobile-nav-link">Animasi Warna</a>
+      <a href="#keunggulan" class="mobile-nav-link">Keunggulan</a>
+      <a href="#katalog" class="mobile-nav-link">Katalog Lengkap</a>
+      <a href="#pesanan" class="mobile-nav-link">Pesanan &amp; Retur</a>
+      <a href="#faq" class="mobile-nav-link">FAQ</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. FRAMER STICKY SCROLL TRACK: HERO + 5 WARNA (MERAH, BIRU, KUNING, HIJAU, PUTIH)
+       ========================================================= -->
+  <section class="scroll-stage-track" id="koleksi">
+    <div class="scroll-stage-pin" id="stagePin">
+
+      <!-- Giant Marquee Word (Spotlight mode) -->
+      <div class="stage-marquee" id="stageMarquee">merah</div>
+
+      <!-- Fanned Paint Cans Layer (animates smoothly on scroll from Hero -> Spotlight) -->
+      <div class="stage-cans-layer" id="heroStage"></div>
+
+      <!-- Hero UI Overlay (fades out as user scrolls down) -->
+      <div class="hero-ui-layer" id="heroUiLayer">
+        <div class="hero-top-meta">
+          <h1 class="hero-headline" id="heroHeadlineText">warna nyata.<br>tanpa kompromi.</h1>
+          <div class="hero-subcopy">
+            <span class="hero-live-pill"><span class="live-dot"></span> Stok gudang real-time</span>
+            <p>Pilih warna asli dari katalog kami — diformulasikan untuk iklim tropis dengan daya tutup maksimal.</p>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-tagline" id="heroTaglineText">Pigmen murni. Daya tutup maksimal.</div>
+
+          <div class="hero-controls">
+            <div class="hero-controls-row">
+              <button class="arrow-btn" id="heroPrevBtn" aria-label="Sebelumnya">←</button>
+              <div class="hero-active-name" id="heroActiveName">merah</div>
+              <button class="arrow-btn" id="heroNextBtn" aria-label="Berikutnya">→</button>
+            </div>
+            <div class="hero-active-meta" id="heroActiveMeta">01 / 05 · —</div>
+            <div class="hero-dots" id="heroDots"></div>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a href="#scroll-warna" id="jumpScrollBtn" class="pill-btn pill-btn-cream">Scroll lihat warna ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll-Driven Spotlight Layer (visible when scrolling down!) -->
+      <div class="spotlight-pin-layer" id="spotlightPinLayer">
+        <div class="spotlight-left-col" id="spotlightLeftCol">
+          <div class="spotlight-pin-index" id="pinIndex">01 — WARNA MERAH</div>
+          <h2 class="spotlight-pin-title" id="pinTitle">merah</h2>
+          <p class="spotlight-pin-desc" id="pinDesc">
+            Merah tegas dan hangat untuk aksen ruang tamu, fasad modern, hingga furnitur kayu &amp; besi.
+          </p>
+          <div class="spotlight-pin-specs" id="pinSpecs"></div>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <button class="pill-btn pill-btn-dark" id="pinAddBtn">+ Tambah ke Keranjang</button>
+            <span id="pinPrice" style="font-family:var(--font-display); font-size:28px; font-weight:800;">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Pure Color Swatch Card (replaces image with pure color as requested) -->
+        <div class="pure-color-card" id="pureColorCard">
+          <div class="pure-color-gloss" id="pureColorGloss"></div>
+          <svg class="pure-color-waves" viewBox="0 0 400 600" preserveAspectRatio="none">
+            <path d="M0,120 C120,60 260,180 400,110 L400,600 L0,600 Z" fill="rgba(255,255,255,0.28)"></path>
+            <path d="M0,290 C140,220 260,360 400,280 L400,600 L0,600 Z" fill="rgba(0,0,0,0.12)"></path>
+          </svg>
+          <span class="pure-color-top-chip" id="pureColorChip">PALET WARNA MURNI · 01</span>
+          <div class="pure-color-bottom-label">
+            <div>
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; opacity:0.8;">Shade</div>
+              <div class="pure-color-hex" id="pureColorName">Merah</div>
+            </div>
+            <div style="font-family:monospace; font-size:14px; font-weight:700; opacity:0.85;" id="pureColorHex">#E23E2B</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Vertical 5 Color Dots -->
+      <div class="vertical-color-dots" id="verticalColorDots"></div>
+
+      <!-- Bottom Scroll Progress Track -->
+      <div class="scroll-progress-bar-wrap" id="scrollProgressWrap">
+        <span id="scrollStepLabel">01 / 05</span>
+        <div class="scroll-progress-track">
+          <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+        </div>
+        <span>Scroll untuk warna</span>
+      </div>
+    </div>
+
+    <!-- Anchor target for Scroll-to-Color (placed inside track, outside sticky pin!) -->
+    <div id="scroll-warna" style="position:absolute; top:20%; left:0; width:1px; height:1px; pointer-events:none;"></div>
+  </section>
+
+  <!-- 2. WHY TOKOCAT ("KENAPA KAMI") -->
+  <section class="why-section reveal" id="keunggulan">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="eyebrow" style="color:var(--cream-muted);">Kenapa Tokocat</div>
+          <h2 class="section-title" style="color:var(--cream);">Warna tahan lama.<br>Tanpa repot.</h2>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="eyebrow" id="whyCounter" style="color:var(--cream-muted);">01 / 04</span>
+          <button class="arrow-btn" id="whyPrevBtn">←</button>
+          <button class="arrow-btn" id="whyNextBtn">→</button>
+        </div>
+      </div>
+
+      <div class="why-card" id="whyCard">
+        <div>
+          <div class="why-metric" id="whyMetric">100%</div>
+          <div class="why-metric-sub" id="whyMetricSub">tahan cuaca tropis</div>
+        </div>
+        <div>
+          <h3 id="whyHeading" style="font-size:32px; margin-bottom:12px;">Siap hadapi panas terik &amp; hujan deras.</h3>
+          <p id="whyBody" style="color:var(--cream-muted); font-size:16px; line-height:1.6;">
+            Diformulasikan khusus untuk iklim Indonesia agar dinding tidak mudah pudar, berjamur, atau mengelupas.
+          </p>
+          <div class="why-closing" id="whyClosing">
+            Pigmen murni, daya tutup rapat, dan ketahanan warna. Itu saja yang Anda butuhkan.
+          </div>
+        </div>
+      </div>
+
+      <div class="why-tabs" id="whyTabs">
+        <button class="why-tab active" data-idx="0">tahan cuaca</button>
+        <button class="why-tab" data-idx="1">rendah bau</button>
+        <button class="why-tab" data-idx="2">daya tutup</button>
+        <button class="why-tab" data-idx="3">stok real-time</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE RANGE (5 WARNA) + KATALOG DATABASE -->
+  <section class="section reveal" id="katalog">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="eyebrow">Pilihan Warna</div>
+          <h2 class="section-title">Semua warna, satu kualitas.</h2>
+        </div>
+        <p style="max-width:340px; color:var(--ink-muted); font-size:15px;">
+          Semua pilihan warna dan produk terbaru dari gudang kami — terhubung langsung ke stok MySQL.
+        </p>
+      </div>
+
+      <!-- 5-Color Range Cards (Brio "The range" style) -->
+      <div class="color-range-grid" id="colorRangeGrid"></div>
+
+      <div class="section-header-row" style="margin-top:20px; margin-bottom:20px;">
+        <div>
+          <div class="eyebrow">Semua Produk Database</div>
+          <h3 style="font-size:34px; font-weight:800; margin-top:6px;">Katalog Lengkap Gudang</h3>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="switcher-pill active" data-cat="Semua">Semua</button>
+          <button class="switcher-pill" data-cat="Tembok Interior">Tembok Interior</button>
+          <button class="switcher-pill" data-cat="Tembok Eksterior">Tembok Eksterior</button>
+          <button class="switcher-pill" data-cat="Kayu & Besi">Kayu &amp; Besi</button>
+          <button class="switcher-pill" data-cat="Waterproofing">Waterproofing</button>
+          <button class="switcher-pill" data-cat="Primer/Dasar">Primer/Dasar</button>
+        </div>
+        <input type="search" id="catalogSearch" class="search-input" placeholder="Cari merek, nama cat, warna...">
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. PESANAN SAYA & AJUKAN RETUR (PORTAL PELANGGAN) -->
+  <section class="section reveal" id="pesanan" style="padding-top:20px;">
+    <div class="container">
+      <div class="orders-box">
+        <div class="section-header-row" style="margin-bottom:14px;">
+          <div>
+            <div class="eyebrow">Portal Pelanggan</div>
+            <h2 style="font-size:36px; margin-top:6px;">Pesanan Saya &amp; Pengajuan Retur</h2>
+          </div>
+          <form id="orderSearchForm" class="order-search-bar">
+            <input type="search" id="orderSearchInput" class="search-input" placeholder="Cari pesanan dengan nama Anda...">
+            <select id="orderSearchJenis" class="form-control" style="width:auto; min-width:155px;">
+              <option value="">Semua Kategori</option>
+              <option value="Umum">Umum</option>
+              <option value="Kontraktor">Kontraktor</option>
+              <option value="Toko Bangunan">Toko Bangunan</option>
+            </select>
+            <button type="submit" class="pill-btn pill-btn-dark">Cari Pesanan</button>
+          </form>
+        </div>
+
+        <div id="ordersResultsWrap" style="display:none;">
+          <div class="order-session-banner" id="orderSessionBanner" style="display:none;">
+            <span id="orderSessionText"></span>
+            <button type="button" class="pill-btn pill-btn-outline" id="clearOrdersViewBtn" style="padding:5px 12px; font-size:12px;">Keluar / Tutup</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>ID Jual</th><th>Tanggal</th><th>Produk Cat</th><th>Qty</th>
+                  <th>Total Bayar</th><th>Metode</th><th>Status</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="myOrdersBody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:28px;">
+            <h3 style="font-size:22px; margin-bottom:10px;">Status Pengajuan Retur</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr><th>ID Retur</th><th>ID Jual</th><th>Produk Cat</th><th>Qty</th><th>Total Harga</th><th>Alasan</th><th>Status Retur</th></tr>
+                </thead>
+                <tbody id="myReturnsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="section reveal" id="faq">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="section-title">Pertanyaan umum.</h2>
+      <p style="color:var(--ink-muted); margin-top:8px;">Semua yang perlu Anda ketahui sebelum memesan cat.</p>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">Apakah stok di website ini sesuai dengan stok toko? <span>+</span></button>
+          <div class="faq-a">Ya. Website ini terhubung langsung ke database MySQL toko melalui server Java kami, sehingga setiap transaksi langsung memperbarui stok secara real-time.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Bagaimana cara memesan pilihan 5 warna (Merah, Biru, Kuning, Hijau, Putih)? <span>+</span></button>
+          <div class="faq-a">Anda bisa memilih warna langsung dari carousel Hero, bagian Scroll Warna, atau kartu Lima Warna, lalu klik "+ Tambah ke Keranjang" dan lakukan checkout.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Apakah saya bisa mengajukan retur jika salah warna atau kemasan rusak? <span>+</span></button>
+          <div class="faq-a">Tentu. Setelah checkout, pesanan otomatis muncul di bagian "Pesanan Saya &amp; Pengajuan Retur" (atau cari dengan nama Anda), lalu klik tombol "Ajukan Retur" pada pesanan terkait.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Metode pembayaran apa saja yang tersedia? <span>+</span></button>
+          <div class="faq-a">Kami mendukung QRIS, Transfer Bank (BCA, Mandiri, BRI, BNI), serta pembayaran Tunai di toko atau COD saat pengiriman.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wordmark" style="color:var(--cream); margin-bottom:12px;">
+            <span class="brand-dot"></span>tokocat
+          </div>
+          <p style="color:var(--cream); font-weight:700; font-size:15px; margin-bottom:8px;">
+            Kelompok 1 : Toko Cat
+          </p>
+          <p style="color:var(--cream-muted); font-size:14px; line-height:1.7;">
+            Anggota:<br>
+            1. Daffa Zainul Abidin<br>
+            2. Raihan Rasya Darmawan<br>
+            3. Fadjri Arifin
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>5 Warna</h4>
+          <a href="#koleksi">Merah</a>
+          <a href="#koleksi">Biru</a>
+          <a href="#koleksi">Kuning</a>
+          <a href="#koleksi">Hijau &amp; Putih</a>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <a href="#katalog">Katalog Cat</a>
+          <a href="#pesanan">Riwayat &amp; Retur</a>
+          <a href="#faq">Bantuan / FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <p>Tembok Interior</p>
+          <p>Tembok Eksterior</p>
+          <p>Kayu &amp; Besi</p>
+          <p>Waterproofing &amp; Primer</p>
+        </div>
+      </div>
+      <div style="padding-top:24px; font-size:13px; color:var(--cream-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <span>© 2026 tokocat · Kelompok 1 UAS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div class="overlay drawer-overlay" id="cartOverlay">
+    <div class="drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:28px;">Keranjang Belanja</h3>
+        <button class="arrow-btn" id="closeCartBtn" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <div id="cartItems" style="display:flex; flex-direction:column; gap:12px;"></div>
+      <div style="border-top:1px solid var(--hairline); padding-top:16px; margin-top:auto;">
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:24px; font-weight:800; margin-bottom:14px;">
+          <span>Total</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+
+        <div class="form-group">
+          <label>Data Pembeli</label>
+          <div id="checkoutNewFields">
+            <div class="form-group" style="margin-bottom:10px;">
+              <input type="text" id="coNewNama" class="form-control" placeholder="Nama lengkap / nama usaha...">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group" style="margin-bottom:10px;">
+                <select id="coNewJenis" class="form-control" aria-label="Kategori Pembeli">
+                  <option value="Umum">Umum</option>
+                  <option value="Kontraktor">Kontraktor</option>
+                  <option value="Toko Bangunan">Toko Bangunan</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <input type="text" id="coNewTelp" class="form-control" placeholder="No. HP / WhatsApp">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+              <input type="text" id="coNewAlamat" class="form-control" placeholder="Alamat pengiriman...">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Metode Pembayaran</label>
+          <input type="hidden" id="checkoutMethod" value="QRIS">
+          <div class="payment-method-grid" id="paymentMethodGrid">
+            <button type="button" class="payment-method-card active" data-method="QRIS">
+              <div class="pm-top">
+                <span class="pm-title">QRIS</span>
+                <span class="pm-badge">Instan</span>
+              </div>
+              <span class="pm-sub">GoPay, OVO, DANA, m-Banking</span>
+            </button>
+            <button type="button" class="payment-method-card" data-method="Transfer Bank">
+              <div class="pm-top">
+                <span class="pm-title">Transfer Bank</span>
+                <span class="pm-badge">VA</span>
+              </div>
+              <span class="pm-sub">BCA, Mandiri, BRI, BNI</span>
+            </button>
+            <button type="button" class="payment-method-card" data-method="Tunai">
+              <div class="pm-top">
+                <span class="pm-title">Tunai</span>
+                <span class="pm-badge">Cash</span>
+              </div>
+              <span class="pm-sub">Kasir Toko / COD Kurir</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="payment-detail-preview" id="paymentDetailPreview"></div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Catatan Pesanan (Opsional)</label>
+          <input type="text" id="checkoutNote" class="form-control" placeholder="Contoh: Kirim siang hari / titip satpam...">
+        </div>
+        <button class="pill-btn pill-btn-dark" id="checkoutBtn" style="width:100%; padding:14px;">Lanjut ke Pembayaran →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AJUKAN RETUR -->
+  <div class="overlay" id="returModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h3 style="font-size:26px;">Ajukan Retur Barang</h3>
+        <button class="arrow-btn" onclick="closeModal('returModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="returForm">
+        <input type="hidden" id="returIdPenjualan">
+        <div class="form-group"><label>Informasi Pesanan</label><input type="text" id="returInfo" class="form-control" readonly></div>
+        <div class="form-group">
+          <label for="returIdCat">Pilih Produk Cat yang Diretur</label>
+          <select id="returIdCat" class="form-control" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Jumlah Retur</label><input type="number" id="returQty" class="form-control" min="1" value="1" required></div>
+          <div class="form-group">
+            <label>Alasan Retur</label>
+            <select id="returAlasan" class="form-control">
+              <option value="Salah Warna">Salah Warna</option><option value="Kemasan Rusak">Kemasan Rusak</option>
+              <option value="Salah Ukuran">Salah Ukuran</option><option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="est-total-box" style="margin-bottom:14px;">
+          <span>Total Harga Retur</span>
+          <strong id="returEstTotal" style="font-family:var(--font-display); font-size:20px;">Rp 0</strong>
+        </div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Kirim Pengajuan Retur</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PEMBAYARAN REALISTIS (QRIS / TRANSFER / TUNAI / STRUK) -->
+  <div class="overlay" id="paymentModal">
+    <div class="modal-panel payment-modal-panel" id="paymentModalPanel"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/user-app.js?v=14"></script>
+</body>
+</html>

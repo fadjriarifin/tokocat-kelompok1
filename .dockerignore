@@ -1,0 +1,8 @@
+.git
+.vscode
+TokoCatJavaApp/.vscode
+TokoCatJavaApp/bin
+*.zip
+*.class
+_tmp_cls
+PANDUAN_DEPLOY_ONLINE.md

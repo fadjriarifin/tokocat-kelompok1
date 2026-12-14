@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: tokocat-kelompok1
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        value: db_toko_cat
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: ADMIN_ID
+        value: admin
+      - key: ADMIN_PW
+        value: "12345"

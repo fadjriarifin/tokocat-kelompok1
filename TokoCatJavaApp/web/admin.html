@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tokocat admin — pusat kendali toko cat</title>
+  <link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body class="admin-body">
+
+  <!-- FLOATING PILL HEADER -->
+  <div class="floating-header-wrap">
+    <header class="floating-header">
+      <a href="/admin" class="brand-wordmark">
+        <span class="brand-dot" style="background:var(--paint-biru);"></span>tokocat <span class="hide-sm" style="font-size:13px; font-weight:600; color:var(--ink-muted); letter-spacing:0;">portal admin</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="pill-btn pill-btn-outline" id="logoutBtn" title="Keluar Admin" style="display:none; color:var(--danger);">Keluar</button>
+        <a href="/" class="pill-btn pill-btn-dark">← <span class="hide-sm">Ke Halaman </span>Pembeli</a>
+      </div>
+    </header>
+  </div>
+
+  <!-- LOGIN PORTAL ADMIN -->
+  <section class="admin-login-screen" id="adminLoginScreen">
+    <div class="admin-login-card">
+      <div class="eyebrow">Akses Terbatas · Portal Admin</div>
+      <h1 style="font-size:36px; font-weight:800; margin-top:8px;">Masuk Admin.</h1>
+      <p style="font-size:14px; color:var(--ink-muted); margin:8px 0 22px;">
+        Masukkan ID Admin dan Password untuk mengelola stok cat, transaksi, dan laporan keuangan.
+      </p>
+
+      <div class="login-error-box" id="loginErrorBox"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginId">ID Admin</label>
+          <input type="text" id="loginId" class="form-control" placeholder="Masukkan ID admin..." autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPw">Password</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="loginPw" class="form-control" placeholder="Masukkan password..." autocomplete="current-password" required>
+            <button type="button" class="pw-toggle-btn" id="togglePwBtn">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="pill-btn pill-btn-dark" style="width:100%; padding:13px; margin-top:6px;">
+          Masuk ke Dashboard →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container" id="adminMainContent" style="display:none;">
+    <div class="admin-layout">
+
+      <!-- SIDEBAR MENU YANG MUDAH DIPAHAMI -->
+      <aside class="admin-sidebar" id="adminSidebar">
+        <div>
+          <div class="admin-nav-group-label">Ringkasan</div>
+          <div class="admin-nav-list">
+            <button class="admin-nav-btn active" data-tab="dashboard">
+              <span class="admin-nav-left"><span>📊</span> Ringkasan Toko</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-nav-group-label">Data Master Toko</div>
+          <div class="admin-nav-list">
+            <button class="admin-nav-btn" data-tab="cat">
+              <span class="admin-nav-left"><span>🎨</span> Produk &amp; Stok Cat</span>
+              <span class="admin-nav-count" id="cntCat">0</span>
+            </button>
+            <button class="admin-nav-btn" data-tab="pelanggan">
+              <span class="admin-nav-left"><span>👥</span> Data Pelanggan</span>
+              <span class="admin-nav-count" id="cntPelanggan">0</span>
+            </button>
+            <button class="admin-nav-btn" data-tab="supplier">
+              <span class="admin-nav-left"><span>🚚</span> Data Supplier</span>
+              <span class="admin-nav-count" id="cntSupplier">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-nav-group-label">Transaksi &amp; Laporan</div>
+          <div class="admin-nav-list">
+            <button class="admin-nav-btn" data-tab="penjualan">
+              <span class="admin-nav-left"><span>🧾</span> Penjualan (Kasir)</span>
+              <span class="admin-nav-count" id="cntPenjualan">0</span>
+            </button>
+            <button class="admin-nav-btn" data-tab="pembelian">
+              <span class="admin-nav-left"><span>📦</span> Restock dari Supplier</span>
+              <span class="admin-nav-count" id="cntPembelian">0</span>
+            </button>
+            <button class="admin-nav-btn" data-tab="retur">
+              <span class="admin-nav-left"><span>↩️</span> Retur Pelanggan</span>
+              <span class="admin-nav-count alert" id="cntRetur">0</span>
+            </button>
+            <button class="admin-nav-btn" data-tab="laporan">
+              <span class="admin-nav-left"><span>📈</span> Laporan Keuangan</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <div style="min-width:0;">
+
+        <!-- TAB: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-view">
+          <div class="admin-hero-banner">
+            <div>
+              <div class="eyebrow" style="color:var(--cream-muted);">Portal Admin · Database MySQL Live</div>
+              <h1 style="font-size:clamp(28px, 3.4vw, 42px); font-weight:800; margin-top:6px;">Kendali Penuh Toko Cat.</h1>
+              <p style="color:var(--cream-muted); font-size:14px; margin-top:6px;">
+                Pantau pemasukan, stok cat yang hampir habis, serta proses pesanan dan retur dari satu tempat.
+              </p>
+            </div>
+            <div class="admin-quick-actions">
+              <button class="pill-btn pill-btn-cream" onclick="openPenjualanModal()">+ Catat Penjualan</button>
+              <button class="pill-btn pill-btn-outline" style="color:var(--cream); border-color:var(--cream-hairline);" onclick="openPembelianModal()">+ Restock Cat</button>
+              <button class="pill-btn pill-btn-outline" style="color:var(--cream); border-color:var(--cream-hairline);" onclick="openCatModal()">+ Tambah Produk</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="admin-dash-grid">
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h3 style="font-size:22px;">Stok Hampir Habis (≤ 5)</h3>
+                  <p class="panel-subtitle">Klik Restock untuk langsung memesan tambahan stok ke supplier.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="editorial-table">
+                  <thead><tr><th>Produk Cat</th><th>Sisa Stok</th><th>Aksi</th></tr></thead>
+                  <tbody id="dashLowStock"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h3 style="font-size:22px;">5 Transaksi Penjualan Terakhir</h3>
+                  <p class="panel-subtitle">Otomatis masuk saat pembeli checkout atau kasir mencatat transaksi.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="editorial-table">
+                  <thead><tr><th>ID Jual</th><th>Pelanggan</th><th>Total</th><th>Status</th></tr></thead>
+                  <tbody id="dashRecentSales"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MASTER CAT -->
+        <section id="tab-cat" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Produk &amp; Stok Cat</h2>
+                <p class="panel-subtitle">Kelola daftar merek, warna, harga modal, harga jual, dan jumlah stok cat di gudang.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <select id="adminCatJenisFilter" class="form-control" style="padding:9px 14px;">
+                  <option value="Semua">Semua Jenis Cat</option>
+                  <option value="Tembok Interior">Tembok Interior</option>
+                  <option value="Tembok Eksterior">Tembok Eksterior</option>
+                  <option value="Kayu & Besi">Kayu &amp; Besi</option>
+                  <option value="Waterproofing">Waterproofing</option>
+                  <option value="Primer/Dasar">Primer/Dasar</option>
+                </select>
+                <input type="search" id="adminCatSearch" class="search-input" placeholder="Cari nama, merek, warna...">
+                <button class="pill-btn pill-btn-dark" onclick="openCatModal()">+ Tambah Produk Cat</button>
+              </div>
+            </div>
+            <div class="report-info-bar">
+              Produk dengan stok ≤ 5 otomatis ditandai merah agar Anda bisa segera melakukan restock ke supplier.
+            </div>
+            <div class="report-summary-grid" id="catSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Foto</th><th>Kode</th><th>Produk &amp; Merek</th><th>Warna</th><th>Kemasan</th>
+                    <th>Modal</th><th>Harga Jual</th><th>Laba / Unit</th><th>Stok</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCatBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="catFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: MASTER PELANGGAN -->
+        <section id="tab-pelanggan" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Data Pelanggan</h2>
+                <p class="panel-subtitle">Daftar pembeli umum, kontraktor, dan toko bangunan rekanan.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="search" id="adminPelangganSearch" class="search-input" placeholder="Cari nama, telepon, alamat...">
+                <button class="pill-btn pill-btn-dark" onclick="openPelangganModal()">+ Tambah Pelanggan</button>
+              </div>
+            </div>
+            <div class="report-info-bar">
+              Pelanggan yang mendaftar lewat Portal Pembeli otomatis masuk ke daftar ini dan siap dipilih saat transaksi kasir.
+            </div>
+            <div class="report-summary-grid" id="pelangganSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead><tr><th>ID</th><th>Nama Pelanggan</th><th>Kategori</th><th>No. Telepon</th><th>Alamat Lengkap</th><th>Aksi</th></tr></thead>
+                <tbody id="adminPelangganBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="pelangganFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: MASTER SUPPLIER -->
+        <section id="tab-supplier" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Data Supplier</h2>
+                <p class="panel-subtitle">Daftar distributor resmi tempat toko melakukan pembelian restock cat.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="search" id="adminSupplierSearch" class="search-input" placeholder="Cari supplier, kontak, alamat...">
+                <button class="pill-btn pill-btn-dark" onclick="openSupplierModal()">+ Tambah Supplier</button>
+              </div>
+            </div>
+            <div class="report-info-bar">
+              Simpan kontak PIC dan nomor telepon distributor agar proses pemesanan restock barang lebih cepat.
+            </div>
+            <div class="report-summary-grid" id="supplierSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead><tr><th>ID</th><th>Nama Supplier</th><th>Kontak Person (PIC)</th><th>No. Telepon</th><th>Alamat Gudang</th><th>Aksi</th></tr></thead>
+                <tbody id="adminSupplierBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="supplierFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: TRANSAKSI PENJUALAN -->
+        <section id="tab-penjualan" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Penjualan (Kasir &amp; Online)</h2>
+                <p class="panel-subtitle">Semua penjualan dari Portal Pembeli maupun kasir toko. Anda bisa melunaskan tagihan kredit di sini.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <input type="search" id="adminPenjualanSearch" class="search-input" placeholder="Cari ID jual, pembeli, cat...">
+                <select id="penjualanStatusFilter" class="form-control" style="padding:9px 14px;">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Lunas">Lunas</option>
+                  <option value="Belum Lunas">Belum Lunas</option>
+                </select>
+                <button class="pill-btn pill-btn-dark" onclick="openPenjualanModal()">+ Catat Penjualan Baru</button>
+              </div>
+            </div>
+            <div class="report-info-bar">
+              Setiap transaksi penjualan langsung memotong stok di gudang. Tagihan kredit yang sudah dibayar dapat ditandai Lunas dengan satu klik.
+            </div>
+            <div class="report-summary-grid" id="penjualanSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead><tr><th>ID Jual</th><th>Tanggal</th><th>Pembeli</th><th>Produk Cat</th><th>Qty</th><th>Total Bayar</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="adminPenjualanBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="penjualanFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: TRANSAKSI PEMBELIAN -->
+        <section id="tab-pembelian" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Restock Barang dari Supplier</h2>
+                <p class="panel-subtitle">Catat transaksi pembelian stok ke supplier. Saat status "Diterima", stok gudang otomatis bertambah.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <select id="pembelianStatusFilter" class="form-control" style="padding:9px 14px;">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Diterima">Sudah Diterima</option>
+                  <option value="Proses">Dalam Proses</option>
+                  <option value="Batal">Batal</option>
+                </select>
+                <button class="pill-btn pill-btn-dark" onclick="openPembelianModal()">+ Tambah Restock</button>
+              </div>
+            </div>
+            <div class="report-info-bar">
+              Jika pembelian dibuat dengan status "Proses", klik tombol <strong>Terima Stok</strong> saat barang tiba di gudang untuk menambah stok secara otomatis.
+            </div>
+            <div class="report-summary-grid" id="pembelianSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead><tr><th>ID Beli</th><th>Tanggal</th><th>Supplier</th><th>Produk Cat</th><th>Qty Masuk</th><th>Harga Beli</th><th>Total Harga</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="adminPembelianBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="pembelianFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: TRANSAKSI RETUR -->
+        <section id="tab-retur" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Retur / Pengembalian Pelanggan</h2>
+                <p class="panel-subtitle">Ubah status pengajuan retur dari pembeli menjadi "Tukar Barang" atau "Refund Dana" setelah diproses.</p>
+              </div>
+              <select id="returStatusFilter" class="form-control" style="padding:9px 14px;">
+                <option value="Semua">Semua Status Retur</option>
+                <option value="Diproses">Perlu Diproses</option>
+                <option value="Tukar Barang">Tukar Barang</option>
+                <option value="Refund Dana">Refund Dana</option>
+              </select>
+            </div>
+            <div class="report-info-bar">
+              Pengajuan retur yang dikirim pelanggan dari halaman depan akan berstatus <strong>Diproses</strong> hingga Anda menentukan tindak lanjutnya.
+            </div>
+            <div class="report-summary-grid" id="returSummaryGrid"></div>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead><tr><th>ID Retur</th><th>Tanggal</th><th>ID Jual</th><th>Pelanggan</th><th>Produk Cat</th><th>Qty</th><th>Total Harga</th><th>Alasan</th><th>Tindak Lanjut</th></tr></thead>
+                <tbody id="adminReturBody"></tbody>
+              </table>
+            </div>
+            <div class="report-total-footer" id="returFooter"></div>
+          </div>
+        </section>
+
+        <!-- TAB: LAPORAN SQL VIEWS -->
+        <section id="tab-laporan" class="tab-view" style="display:none;">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:28px;">Laporan Keuangan &amp; Stok</h2>
+                <p class="panel-subtitle">Ringkasan pemasukan, modal, keuntungan bersih, serta nilai aset gudang yang mudah dibaca dan siap dicetak.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="pill-btn pill-btn-outline" id="printReportBtn">🖨️ Cetak / PDF</button>
+                <button class="pill-btn pill-btn-dark" id="exportCsvBtn">↓ Unduh Excel (CSV)</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="reportSubTabs">
+              <button class="switcher-pill active" data-rep="keuntungan">💰 Keuntungan Bersih</button>
+              <button class="switcher-pill" data-rep="penjualan">🧾 Penjualan</button>
+              <button class="switcher-pill" data-rep="stok">📦 Stok &amp; Nilai Aset</button>
+              <button class="switcher-pill" data-rep="pembelian">🚚 Belanja Supplier</button>
+            </div>
+
+            <div class="report-filter-bar" id="reportFilterBar">
+              <div class="report-filter-group" id="reportMonthWrap">
+                <label for="reportMonthSelect">Filter Bulan</label>
+                <select id="reportMonthSelect" class="form-control">
+                  <option value="">Semua Bulan</option>
+                  <option value="1">Januari</option>
+                  <option value="2">Februari</option>
+                  <option value="3">Maret</option>
+                  <option value="4">April</option>
+                  <option value="5">Mei</option>
+                  <option value="6">Juni</option>
+                  <option value="7">Juli</option>
+                  <option value="8">Agustus</option>
+                  <option value="9">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+              <div class="report-filter-group" id="reportYearWrap">
+                <label for="reportYearInput">Filter Tahun</label>
+                <input type="number" id="reportYearInput" class="form-control" min="1900" max="2100" step="1" placeholder="Semua Tahun (cth: 2026)" style="width:200px;">
+              </div>
+              <button type="button" class="pill-btn pill-btn-outline" id="resetReportFilterBtn" style="padding:9px 14px; font-size:12px;">Reset Filter</button>
+            </div>
+
+            <div class="report-info-bar" id="reportInfoBar"></div>
+            <div class="report-summary-grid" id="reportSummaryGrid"></div>
+
+            <div class="table-wrap">
+              <table class="editorial-table" id="reportTable">
+                <thead id="reportHead"></thead>
+                <tbody id="reportBody"></tbody>
+              </table>
+            </div>
+
+            <div class="report-total-footer" id="reportFooter"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL CAT -->
+  <div class="overlay" id="catModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="catModalTitle" style="font-size:26px;">Tambah Produk Cat</h3>
+        <button class="arrow-btn" onclick="closeModal('catModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="catForm">
+        <input type="hidden" id="catId">
+        <input type="hidden" id="catFotoUrl">
+        <div class="form-group">
+          <label>Foto Produk Cat</label>
+          <div class="photo-upload-box">
+            <img id="catPhotoPreview" class="photo-preview-thumb" src="/assets/images/cat-merah.jpg" alt="Preview Foto Cat">
+            <div style="flex:1; min-width:200px;">
+              <input type="file" id="catPhotoFile" accept="image/*" class="form-control" style="padding:8px;">
+              <div class="preset-chips" id="catPresetChips">
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-merah.jpg" data-hex="#e23e2b" data-label="Merah" onclick="setCatPhotoPreset('/assets/images/cat-merah.jpg', '#e23e2b', 'Merah')">🔴 Merah</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-oranye.jpg" data-hex="#e8562f" data-label="Oranye" onclick="setCatPhotoPreset('/assets/images/cat-oranye.jpg', '#e8562f', 'Oranye')">🟠 Oranye</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-amber.jpg" data-hex="#f7a41d" data-label="Amber" onclick="setCatPhotoPreset('/assets/images/cat-amber.jpg', '#f7a41d', 'Amber')">🟡 Amber</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-kuning.jpg" data-hex="#f4d23c" data-label="Kuning" onclick="setCatPhotoPreset('/assets/images/cat-kuning.jpg', '#f4d23c', 'Kuning')">💛 Kuning</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-hijau.jpg" data-hex="#4da852" data-label="Hijau" onclick="setCatPhotoPreset('/assets/images/cat-hijau.jpg', '#4da852', 'Hijau')">🟢 Hijau</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-tosca.jpg" data-hex="#1f9d8b" data-label="Tosca" onclick="setCatPhotoPreset('/assets/images/cat-tosca.jpg', '#1f9d8b', 'Tosca')">🩵 Tosca</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-biru.jpg" data-hex="#3855c7" data-label="Biru" onclick="setCatPhotoPreset('/assets/images/cat-biru.jpg', '#3855c7', 'Biru')">🔵 Biru</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-navy.jpg" data-hex="#1e2d6b" data-label="Navy" onclick="setCatPhotoPreset('/assets/images/cat-navy.jpg', '#1e2d6b', 'Navy')">🫐 Navy</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-ungu.jpg" data-hex="#7c4dff" data-label="Ungu" onclick="setCatPhotoPreset('/assets/images/cat-ungu.jpg', '#7c4dff', 'Ungu')">🟣 Ungu</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-pink.jpg" data-hex="#f07c8e" data-label="Pink" onclick="setCatPhotoPreset('/assets/images/cat-pink.jpg', '#f07c8e', 'Pink')">🩷 Pink</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-coklat.jpg" data-hex="#7a4b2a" data-label="Coklat" onclick="setCatPhotoPreset('/assets/images/cat-coklat.jpg', '#7a4b2a', 'Coklat')">🟤 Coklat</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-krem.jpg" data-hex="#e8d5b5" data-label="Krem" onclick="setCatPhotoPreset('/assets/images/cat-krem.jpg', '#e8d5b5', 'Krem')">🟨 Krem</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-abu.jpg" data-hex="#646b75" data-label="Abu-Abu" onclick="setCatPhotoPreset('/assets/images/cat-abu.jpg', '#646b75', 'Abu-Abu')">🩶 Abu-Abu</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-putih.jpg" data-hex="#fbf5ea" data-label="Putih" onclick="setCatPhotoPreset('/assets/images/cat-putih.jpg', '#fbf5ea', 'Putih')">⚪ Putih</button>
+                <button type="button" class="preset-chip" data-url="/assets/images/cat-hitam.jpg" data-hex="#1d1a16" data-label="Hitam" onclick="setCatPhotoPreset('/assets/images/cat-hitam.jpg', '#1d1a16', 'Hitam')">⚫ Hitam</button>
+                <button type="button" class="preset-chip" data-url="" onclick="setCatPhotoPreset('')">↻ Otomatis</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Kode Cat</label><input id="catKode" class="form-control" placeholder="Otomatis jika kosong"></div>
+          <div class="form-group"><label>Merek</label><input id="catMerek" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label>Nama Cat</label><input id="catNama" class="form-control" required></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Jenis Cat</label>
+            <select id="catJenis" class="form-control">
+              <option>Tembok Interior</option><option>Tembok Eksterior</option>
+              <option>Kayu & Besi</option><option>Waterproofing</option><option>Primer/Dasar</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Warna</label><input id="catWarna" class="form-control" placeholder="Contoh: Merah, Biru, Kuning, Hijau, Putih, Hitam..." required></div>
+        </div>
+        <div class="form-group">
+          <label>Warna Background Tampilan (Bebas Pilih)</label>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="color" id="catBgColor" value="#e23e2b" style="width:52px;height:42px;border:1px solid var(--hairline);border-radius:10px;cursor:pointer;padding:2px;background:var(--cream-soft);">
+            <input type="text" id="catBgColorHex" class="form-control" value="#e23e2b" style="max-width:130px; font-family:monospace;" placeholder="#E23E2B">
+            <small style="color:var(--ink-muted); font-size:12px;">Muncul di Hero, Scroll Warna &amp; Kartu Pilihan</small>
+          </div>
+          <div class="color-swatch-row" id="catBgSwatches">
+            <button type="button" class="color-swatch-btn" data-color="#e23e2b" style="background:#e23e2b;" title="Merah"></button>
+            <button type="button" class="color-swatch-btn" data-color="#e8562f" style="background:#e8562f;" title="Oranye Terakota"></button>
+            <button type="button" class="color-swatch-btn" data-color="#f7a41d" style="background:#f7a41d;" title="Amber / Emas"></button>
+            <button type="button" class="color-swatch-btn" data-color="#f4d23c" style="background:#f4d23c;" title="Kuning"></button>
+            <button type="button" class="color-swatch-btn" data-color="#4da852" style="background:#4da852;" title="Hijau"></button>
+            <button type="button" class="color-swatch-btn" data-color="#1f9d8b" style="background:#1f9d8b;" title="Tosca / Teal"></button>
+            <button type="button" class="color-swatch-btn" data-color="#3855c7" style="background:#3855c7;" title="Biru"></button>
+            <button type="button" class="color-swatch-btn" data-color="#1e2d6b" style="background:#1e2d6b;" title="Biru Navy"></button>
+            <button type="button" class="color-swatch-btn" data-color="#7c4dff" style="background:#7c4dff;" title="Ungu"></button>
+            <button type="button" class="color-swatch-btn" data-color="#f07c8e" style="background:#f07c8e;" title="Pink Coral"></button>
+            <button type="button" class="color-swatch-btn" data-color="#7a4b2a" style="background:#7a4b2a;" title="Coklat"></button>
+            <button type="button" class="color-swatch-btn" data-color="#e8d5b5" style="background:#e8d5b5;" title="Krem Hangat"></button>
+            <button type="button" class="color-swatch-btn" data-color="#646b75" style="background:#646b75;" title="Abu-Abu"></button>
+            <button type="button" class="color-swatch-btn" data-color="#fbf5ea" style="background:#fbf5ea;" title="Putih Cream"></button>
+            <button type="button" class="color-swatch-btn" data-color="#1d1a16" style="background:#1d1a16;" title="Hitam"></button>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Ukuran Kemasan</label><input id="catUkuran" class="form-control" placeholder="Contoh: 5 Kg" required></div>
+          <div class="form-group"><label>Satuan</label><input id="catSatuan" class="form-control" value="Kaleng" required></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Harga Beli (Modal)</label><input type="number" id="catHrgBeli" class="form-control" required></div>
+          <div class="form-group"><label>Harga Jual</label><input type="number" id="catHrgJual" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label>Stok Awal</label><input type="number" id="catStok" class="form-control" required></div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Simpan Data Cat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PELANGGAN -->
+  <div class="overlay" id="pelangganModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="pelangganModalTitle" style="font-size:26px;">Tambah Pelanggan</h3>
+        <button class="arrow-btn" onclick="closeModal('pelangganModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="pelangganForm">
+        <input type="hidden" id="plgId">
+        <div class="form-grid-2">
+          <div class="form-group"><label>Nama Pelanggan</label><input id="plgNama" class="form-control" required></div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="plgJenis" class="form-control"><option>Umum</option><option>Kontraktor</option><option>Toko Bangunan</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>No. Telepon</label><input id="plgTelp" class="form-control" required></div>
+        <div class="form-group"><label>Alamat</label><textarea id="plgAlamat" class="form-control" rows="2" required></textarea></div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Simpan Pelanggan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SUPPLIER -->
+  <div class="overlay" id="supplierModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="supplierModalTitle" style="font-size:26px;">Tambah Supplier</h3>
+        <button class="arrow-btn" onclick="closeModal('supplierModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="supplierForm">
+        <input type="hidden" id="supId">
+        <div class="form-grid-2">
+          <div class="form-group"><label>Nama Supplier</label><input id="supNama" class="form-control" required></div>
+          <div class="form-group"><label>Kontak Person</label><input id="supKontak" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label>No. Telepon</label><input id="supTelp" class="form-control" required></div>
+        <div class="form-group"><label>Alamat</label><textarea id="supAlamat" class="form-control" rows="2" required></textarea></div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Simpan Supplier</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PENJUALAN POS -->
+  <div class="overlay" id="penjualanModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:26px;">Catat Penjualan (Kasir)</h3>
+        <button class="arrow-btn" onclick="closeModal('penjualanModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="penjualanForm">
+        <div class="form-group"><label>Pelanggan</label><select id="pjPelanggan" class="form-control" required></select></div>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <label style="margin:0;">Daftar Produk Cat</label>
+            <button type="button" class="pill-btn pill-btn-outline" id="pjAddItemBtn" style="padding:5px 12px; font-size:12px;">+ Tambah Cat</button>
+          </div>
+          <div id="pjItemsContainer" class="pos-items-list"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select id="pjMetode" class="form-control"><option>Tunai</option><option>Transfer Bank</option><option>QRIS</option><option>Kredit</option></select>
+          </div>
+          <div class="form-group"><label>Catatan</label><input id="pjKet" class="form-control" placeholder="Penjualan langsung di toko"></div>
+        </div>
+        <div class="est-total-box">
+          <span>Estimasi Total Bayar (<span id="pjItemCount">1</span> item)</span>
+          <strong id="pjEstTotal" style="font-family:var(--font-display); font-size:20px;">Rp 0</strong>
+        </div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Simpan Transaksi Penjualan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PEMBELIAN RESTOCK -->
+  <div class="overlay" id="pembelianModal">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:26px;">Tambah Transaksi Restock</h3>
+        <button class="arrow-btn" onclick="closeModal('pembelianModal')" style="border-color:var(--hairline); color:var(--ink);">✕</button>
+      </div>
+      <form id="pembelianForm">
+        <div class="form-group"><label>Supplier</label><select id="pbSupplier" class="form-control" required></select></div>
+        <div class="form-group"><label>Produk Cat</label><select id="pbCat" class="form-control" required></select></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Jumlah Masuk</label><input type="number" id="pbQty" class="form-control" min="1" value="10" required></div>
+          <div class="form-group"><label>Harga Beli Satuan</label><input type="number" id="pbHarga" class="form-control" min="0" required></div>
+        </div>
+        <div class="form-group">
+          <label>Status Penerimaan</label>
+          <select id="pbStatus" class="form-control"><option value="Diterima">Diterima (Langsung Tambah Stok)</option><option value="Proses">Proses (Menunggu Pengiriman)</option></select>
+        </div>
+        <div class="est-total-box">
+          <span>Total Harga Pembelian</span>
+          <strong id="pbEstTotal" style="font-family:var(--font-display); font-size:20px;">Rp 0</strong>
+        </div>
+        <button type="submit" class="pill-btn pill-btn-dark" style="width:100%;">Simpan Transaksi Restock</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/admin-app.js?v=16"></script>
+</body>
+</html>

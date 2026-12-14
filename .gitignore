@@ -1,0 +1,6 @@
+.vscode/
+TokoCatJavaApp/.vscode/
+TokoCatJavaApp/bin/
+*.class
+*.zip
+_tmp_cls/

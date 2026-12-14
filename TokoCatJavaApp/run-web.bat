@@ -1,0 +1,3 @@
+@echo off
+echo Menjalankan TokoCat Web Server langsung dari file .java di http://localhost:8080 ...
+java -cp "lib\*" src\com\tokocat\web\TokoCatWebServer.java
